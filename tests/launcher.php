@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+use Surface\App;
+use Surface\DevClient;
+
+$sdk = getenv('SURFACE_SDK_SOURCE');
+if (!$sdk || !is_file("$sdk/autoload.php")) {
+    throw new RuntimeException('Set SURFACE_SDK_SOURCE to a SurfacePHP SDK checkout with dependencies installed.');
+}
+require "$sdk/autoload.php";
+require __DIR__ . '/../src/DevClient.php';
+
+function check(bool $ok, string $message): void
+{
+    if (!$ok) {
+        throw new RuntimeException($message);
+    }
+}
+
+function surface_native_call(string $plugin, string $op, string $payload): string
+{
+    global $code;
+    check($plugin === 'qr_scanner' && $op === 'scan', 'Unexpected native request');
+    return json_encode(['ok' => true, 'value' => $code], JSON_THROW_ON_ERROR);
+}
+
+DevClient::run('Example (Dev)', []);
+check(!str_contains(App::snapshot(), 'dev-scan'), 'Scanner must be optional');
+check(str_contains(App::dispatch('dev-manual', 'click'), 'dev-connect'), 'Manual pairing missing');
+App::dispatch('dev-back', 'click');
+check(str_contains(App::dispatch('dev-setup', 'click'), 'adb reverse'), 'Missing USB setup');
+check(str_contains(App::dispatch('dev-local', 'click'), '127.0.0.1:8765'), 'Unexpected USB endpoint');
+
+DevClient::run('Example (Dev)', ['qr_scanner' => null, 'fixture' => ['read']]);
+check(str_contains(App::snapshot(), 'dev-qr-icon'), 'Missing QR icon');
+check(str_contains(App::dispatch('dev-plugins', 'click'), 'fixture'), 'Installed plugin missing');
+App::dispatch('dev-back', 'click');
+foreach ([null, 'invalid', 'surfacego://connect?server=https://example.org&token=bad'] as $code) {
+    App::dispatch('dev-scan', 'press');
+    App::tick();
+    check(!str_contains(App::snapshot(), 'dev-connect'), 'Invalid scan opened confirmation');
+}
+$token = str_repeat('a', 43);
+$code = 'surfacego://connect?' . http_build_query(['server' => 'http://127.0.0.1:8765', 'token' => $token]);
+App::dispatch('dev-scan', 'press');
+App::tick();
+check(str_contains(App::snapshot(), 'dev-connect'), 'Missing confirmation');
+App::dispatch('dev-back', 'click');
+check(!str_contains(App::dispatch('dev-manual', 'click'), $token), 'Token retained after leaving confirmation');
+echo "Launcher checks passed\n";
