@@ -6,13 +6,13 @@ server. Keep the standard Surface Go app for projects that fit its catalog.
 
 ## Use this launcher
 
-Use a SurfacePHP SDK built from the [launcher integration branch](https://github.com/SurfacePHP/surface/tree/feat/dev-client-home).
+Use a SurfacePHP SDK with [launcher package support](https://github.com/SurfacePHP/surface/commit/6f2c314e5e13ea2a14bc5827a6873e774ccc3be2).
 Older SDKs may build their bundled launcher even with the package installed.
 In the app project, run:
 
 ```sh
 composer config repositories.dev-client vcs https://github.com/SurfacePHP/dev-client.git
-composer require --dev surfacephp/dev-client:dev-main
+composer require --dev surfacephp/dev-client:0.1.0
 ```
 
 The Android and iOS development builders copy `src/DevClient.php` into the
@@ -22,7 +22,7 @@ Without this package the builder keeps its bundled launcher.
 
 ## Android on Linux
 
-Install the [Android build tools](https://github.com/SurfacePHP/surface/tree/feat/dev-client-home/platform/android). From a native
+Install the [Android build tools](https://github.com/SurfacePHP/surface/tree/6f2c314e5e13ea2a14bc5827a6873e774ccc3be2/platform/android). From a native
 project with `app.php`, install Composer dependencies and set your development
 application ID. Register that ID and debug signing certificate with any
 providers that require them.
@@ -55,7 +55,7 @@ app data.
 
 ## iOS on macOS
 
-Use the [iOS build prerequisites](https://github.com/SurfacePHP/surface/tree/feat/dev-client-home/platform/apple). Set
+Use the [iOS build prerequisites](https://github.com/SurfacePHP/surface/tree/6f2c314e5e13ea2a14bc5827a6873e774ccc3be2/platform/apple). Set
 `SURFACE_APPLE_APP_ID` and `SURFACE_APPLE_LABEL`, then run:
 
 ```sh
@@ -64,7 +64,9 @@ surface build --dev . --platform ios
 surface dev .
 ```
 
-The default target is the arm64 simulator. Install the resulting `.app`
+The default target is the arm64 simulator. Use **Enter server manually**
+with `http://127.0.0.1:8765` and the token from `surface dev .` on the Mac.
+Install the resulting `.app`
 from `dist/ios-dev/<target>/` on the simulator. For a physical device set
 `SURFACE_IOS_TARGET=aarch64-apple-ios` and use development signing, provisioning
 and entitlements for your app. Plugin-specific configuration and extra build
