@@ -229,8 +229,8 @@ final class DevClient
                 $header = [
                     new Column(
                         'dev-logo',
-                        [new Icon('dev-mark', self::MARK, 25, 120, class: 'text-[#64f5c1]')],
-                        class: 'w-10 h-10 rounded-xl bg-[#111c25] items-center justify-center',
+                        [new Icon('dev-mark', self::MARK, 25, 120, class: 'text-[#111c25]')],
+                        class: 'w-10 h-10 rounded-xl bg-[#64f5c1] items-center justify-center',
                     ),
                     new Text('dev-brand', 'Dev Client', class: 'flex-1 text-xl font-semibold'),
                 ];
