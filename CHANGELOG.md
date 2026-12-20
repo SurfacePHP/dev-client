@@ -1,3 +1,14 @@
+# Surface Dev Client v0.1.1
+
+- New mint launcher icon with a dark Surface mark, also used in the app header.
+- Android adaptive icon with a monochrome layer for themed launchers.
+- iPhone and iPad home screen icons at the required device resolutions.
+
+Use the [SDK with icon support](https://github.com/SurfacePHP/surface/commit/13922365a6837b5e73d3cf68af901b1c4f65ee7f)
+and [rebuild the development app](https://github.com/SurfacePHP/dev-client/blob/v0.1.1/README.md#use-this-launcher).
+Source package only. Android APK resources and iOS bundle staging were checked;
+the new icons have not been verified on a device.
+
 # Surface Dev Client v0.1.0
 
 First source release for project-specific Android and iOS development builds.

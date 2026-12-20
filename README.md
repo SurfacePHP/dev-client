@@ -16,22 +16,25 @@ server. Keep the standard Surface Go app for projects that fit its catalog.
 
 ## Use this launcher
 
-Use a SurfacePHP SDK with [launcher package support](https://github.com/SurfacePHP/surface/commit/6f2c314e5e13ea2a14bc5827a6873e774ccc3be2).
+Use a SurfacePHP SDK with [launcher icon support](https://github.com/SurfacePHP/surface/commit/13922365a6837b5e73d3cf68af901b1c4f65ee7f).
 Older SDKs may build their bundled launcher even with the package installed.
 In the app project, run:
 
 ```sh
-composer require --dev surfacephp/dev-client:0.1.0
+composer require --dev surfacephp/dev-client:0.1.1
 ```
 
 The Android and iOS development builders copy `src/DevClient.php` into the
 staged SDK. The package intentionally has no Composer autoload mapping:
 the paired project and the mobile launcher run in separate processes.
 Without this package the builder keeps its bundled launcher.
+Rebuild and reinstall the development app to update its home screen icon.
+Hot reload only updates the preview. Android uses an adaptive icon with
+a monochrome layer; iPhone and iPad use the PNGs in `branding/ios`.
 
 ## Android on Linux
 
-Install the [Android build tools](https://github.com/SurfacePHP/surface/tree/6f2c314e5e13ea2a14bc5827a6873e774ccc3be2/platform/android). From a native
+Install the [Android build tools](https://github.com/SurfacePHP/surface/tree/13922365a6837b5e73d3cf68af901b1c4f65ee7f/platform/android). From a native
 project with `app.php`, install Composer dependencies and set your development
 application ID. Register that ID and debug signing certificate with any
 providers that require them.
@@ -64,7 +67,7 @@ app data.
 
 ## iOS on macOS
 
-Use the [iOS build prerequisites](https://github.com/SurfacePHP/surface/tree/6f2c314e5e13ea2a14bc5827a6873e774ccc3be2/platform/apple). Set
+Use the [iOS build prerequisites](https://github.com/SurfacePHP/surface/tree/13922365a6837b5e73d3cf68af901b1c4f65ee7f/platform/apple). Set
 `SURFACE_APPLE_APP_ID` and `SURFACE_APPLE_LABEL`, then run:
 
 ```sh

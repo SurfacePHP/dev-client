@@ -28,6 +28,15 @@ function surface_native_call(string $plugin, string $op, string $payload): strin
 
 DevClient::run('Example (Dev)', []);
 check(!str_contains(App::snapshot(), 'dev-scan'), 'Scanner must be optional');
+foreach (['60@2x' => 120, '60@3x' => 180, '76@2x' => 152, '83.5@2x' => 167] as $suffix => $size) {
+    $png = file_get_contents(__DIR__ . "/../branding/ios/SurfaceDev$suffix.png");
+    check(str_starts_with($png, "\x89PNG\r\n\x1a\n") && substr($png, 16, 8) === pack('NN', $size, $size)
+        && ord($png[25]) === 2, "Expected an opaque RGB icon for $suffix");
+}
+$icon = file_get_contents(__DIR__ . '/../branding/android/mipmap-anydpi-v33/surface_dev.xml');
+foreach (['background', 'foreground', 'monochrome'] as $layer) {
+    check(str_contains($icon, "<$layer "), "Missing adaptive icon layer: $layer");
+}
 check(str_contains(App::dispatch('dev-manual', 'click'), 'dev-connect'), 'Manual pairing missing');
 App::dispatch('dev-back', 'click');
 check(str_contains(App::dispatch('dev-setup', 'click'), 'adb reverse'), 'Missing USB setup');
