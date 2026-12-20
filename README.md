@@ -1,4 +1,14 @@
-# Surface Dev Client
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Dev Client" width="100%"></a>
+</p>
+
+<p align="center"><strong>Mobile pairing launcher for SurfacePHP development builds</strong></p>
+
+<p align="center">
+  <a href="https://packagist.org/packages/surfacephp/dev-client"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/dev-client?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center"><a href="LICENSE">MIT</a> · <a href="https://opencollective.com/surfacephp">Sponsor SurfacePHP</a></p>
 
 Build a preview client with your project's native Composer plugins and mobile
 configuration. The launcher uses Surface Go's pairing protocol and reload
@@ -11,7 +21,6 @@ Older SDKs may build their bundled launcher even with the package installed.
 In the app project, run:
 
 ```sh
-composer config repositories.dev-client vcs https://github.com/SurfacePHP/dev-client.git
 composer require --dev surfacephp/dev-client:0.1.0
 ```
 
