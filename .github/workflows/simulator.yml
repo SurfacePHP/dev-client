@@ -1,7 +1,6 @@
 name: Dev Client iOS Simulator
 on:
-  push:
-    branches: [ci/ios-simulator]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
