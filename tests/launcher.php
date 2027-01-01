@@ -53,9 +53,23 @@ foreach ([null, 'invalid', 'surfacego://connect?server=https://example.org&token
 }
 $token = str_repeat('a', 43);
 $code = 'surfacego://connect?' . http_build_query(['server' => 'http://127.0.0.1:8765', 'token' => $token]);
+foreach (['&token=' . $token, '&server=http://localhost:8765', '&mode=dev'] as $suffix) {
+    try {
+        DevClient::pairing($code . $suffix);
+        throw new RuntimeException('Unexpected pairing fields accepted');
+    } catch (InvalidArgumentException) {
+    }
+}
+App::dispatch('dev-scan', 'press');
+App::dispatch('dev-setup', 'click');
+App::dispatch('dev-back', 'click');
+App::tick();
+check(str_contains(App::snapshot(), 'dev-scan'), 'Late scan replaced the current screen');
 App::dispatch('dev-scan', 'press');
 App::tick();
 check(str_contains(App::snapshot(), 'dev-connect'), 'Missing confirmation');
+check(!str_contains(App::dispatch('dev-server', 'change', 'http://localhost:8766'), $token), 'Address kept old token');
+App::dispatch('dev-token', 'change', $token);
 App::dispatch('dev-back', 'click');
 check(!str_contains(App::dispatch('dev-manual', 'click'), $token), 'Token retained after leaving confirmation');
 echo "Launcher checks passed\n";

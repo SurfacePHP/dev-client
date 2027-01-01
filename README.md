@@ -16,6 +16,11 @@ server. Keep the standard Surface Go app for projects that fit its catalog.
 
 ## Use this launcher
 
+In the local 1.0 kit, run `surface plugin add dev-client qr-scanner`.
+Use the matching SDK and rebuild the mobile client. A scan is discarded
+if you leave the pairing screen before it returns. Changing the confirmed
+server clears the token. Scan a fresh code after restarting `surface dev`.
+
 Use a SurfacePHP SDK with [launcher icon support](https://github.com/SurfacePHP/surface/commit/13922365a6837b5e73d3cf68af901b1c4f65ee7f).
 Older SDKs may build their bundled launcher even with the package installed.
 In the app project, run:
